@@ -45,6 +45,21 @@ Inspection
 While `sphinx.ext.autodoc` already provides great tooling to inspect python objects (e.g. members, source name, imports), again it has no specific knowledge about pydantic models. The auto-documenters need to extract relevant information like pydantic fields and validators from pydantic models. This is accomplished by `sphinxcontrib.autodoc_pydantic.insepection`.
 
 
+
+Adding new features
+===================
+
+One of **autodoc_pydantic** main strengths is its configurability. Each feature can be globally (affecting all pydantic objects via ``conf.py``) and locally (affecting only single directive via directive options) enabled or disabled. Hence, new features that change the default appearence or content of standard sphinx autodoc should be configurable, too.
+
+This section describes how to add an explicit sort order for summary lists of pydantic models. It serves as an example on how to add new feature.
+
+More concretely, **autodoc_pydantic** may add summary lists for pydantic validators and fields via ``model_show_validator_summary`` and ``model_show_field_summary``, respectively. Those summary lists require a specific sort order. Intuitively, there are two main choices. First, sort fields or validators alphabetically. Second, keep the order given by source.
+
+The following steps are required:
+
+1. Add global configuration option to ``__init__.add_configuration_values``
+2. 
+
 Specialized topics
 ==================
 
