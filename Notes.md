@@ -97,6 +97,8 @@ Second, we want to allow our pydantic auto-documenters to accept directive optio
 
    }
 
+3. Add test-cases
+
 
 
 Specialized topics
