@@ -25,3 +25,44 @@ stateDiagram-v2
     Builder --> LaTex
     Builder --> ...
 
+
+classDiagram
+    direction LR
+    class ClassDocumenter {
+        generate()
+    }
+
+    class PydanticModelDocumenter {
+        +objtype
+        +option_spec
+        +pydantic
+        +can_document_member()
+        +add_content()
+    }
+
+
+    PydanticModelDocumenter --|> ClassDocumenter: inherits 
+
+    class PydanticDocumenterNamespace {
+        +inspect
+        +options
+    }
+
+    PydanticDocumenterNamespace --* PydanticModelDocumenter: *pydantic*\nattribute
+
+    class ModelInspector {
+        +fields
+        +validators
+        +config
+    }
+
+    class PydanticAutoDoc {
+        +add_default_options()
+        +is_true()
+        +is_false()
+    }
+
+    ModelInspector --* PydanticDocumenterNamespace: *inspect*\nattribute
+    PydanticAutoDoc --* PydanticDocumenterNamespace: *options*\nattribute
+    
+
